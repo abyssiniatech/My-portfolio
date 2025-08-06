@@ -1,0 +1,97 @@
+// Import Bootstrap first
+@import "bootstrap/scss/bootstrap";
+
+// -----------------------------------------
+// 1. Global Colors
+// -----------------------------------------
+$primary-color: #2563eb; // Tailwind blue-600
+$secondary-color: #9333ea; // Tailwind purple-600
+$dark-bg: #111827;
+$light-bg: #f9fafb;
+
+// Override Bootstrap variables (optional)
+$primary: $primary-color;
+$secondary: $secondary-color;
+
+// -----------------------------------------
+// 2. Font Styles
+// -----------------------------------------
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: $light-bg;
+  color: #1f2937;
+
+  &.dark-mode {
+    background-color: $dark-bg;
+    color: #f9fafb;
+  }
+}
+
+// -----------------------------------------
+// 3. Utility Classes
+// -----------------------------------------
+.text-gradient {
+  background: linear-gradient(90deg, $primary-color, $secondary-color);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.btn-custom {
+  background-color: $primary-color;
+  color: #fff;
+  padding: 0.6rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.3s ease;
+
+  &:hover {
+    background-color: darken($primary-color, 10%);
+  }
+}
+
+// -----------------------------------------
+// 4. Animation Helpers
+// -----------------------------------------
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// -----------------------------------------
+// 5. Navbar Customization
+// -----------------------------------------
+.navbar-custom {
+  background-color: $dark-bg;
+  padding: 1rem;
+
+  a {
+    color: #fff;
+    font-weight: 500;
+
+    &:hover {
+      color: $primary-color;
+    }
+  }
+}
+
+// -----------------------------------------
+// 6. Responsive Tweaks
+// -----------------------------------------
+@media (max-width: 768px) {
+  .navbar-custom {
+    text-align: center;
+
+    a {
+      display: block;
+      margin: 0.5rem 0;
+    }
+  }
+}
